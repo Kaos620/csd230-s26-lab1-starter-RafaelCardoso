@@ -13,6 +13,10 @@ public abstract class Product extends Editable implements SaleableItem, Serializ
         setProductId(UUID.randomUUID().toString());
     }
 
+    public Product(String productId) {
+        this.productId = productId;
+    }
+
     public String getProductId() {
         return productId;
     }
