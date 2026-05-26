@@ -12,8 +12,8 @@ import java.util.List;
 public interface ProductRepository extends JpaRepository<ProductEntity, Long> {
     List<ProductEntity> findByPriceLessThan(Double price);
 
-    //@Query("SELECT p FROM ProductEntity p WHERE p.price BETWEEN :min AND :max") {HAS ERROR DUE TO PRODUCT ENTITY NOT HAVING A PRICE}
-    //List<ProductEntity> findProductsInPriceRange(@Param("min") Double min, @Param("max") Double max);
+    @Query("SELECT p FROM ProductEntity p WHERE p.price BETWEEN :min AND :max")
+    List<ProductEntity> findProductsInPriceRange(@Param("min") Double min, @Param("max") Double max);
 
 
 }
